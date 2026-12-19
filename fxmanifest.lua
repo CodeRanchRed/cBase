@@ -13,7 +13,8 @@ shared_scripts {
 client_scripts {
     'config.lua',
     'client/main.lua',
-    'client/functions.lua'
+    'client/functions.lua',
+    'client/interactions.lua'
 }
 
 server_scripts {
@@ -22,6 +23,7 @@ server_scripts {
     'server/versionchecker.lua',
     'server/discordLog.lua',
     'server/functions.lua',
+    'server/items.lua',
     'server/main.lua',
 }
 
