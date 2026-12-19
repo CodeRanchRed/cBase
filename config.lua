@@ -61,3 +61,6 @@ Config.DiscordLog = {
         grey    = 8421504,   -- #808080
     },
 }
+
+-- Match QBConfig.Player.MaxInvSlots when using QBR.
+Config.QbrInventorySlots = 41
