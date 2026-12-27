@@ -45,3 +45,21 @@ On a staging RedM server, grant two different qualities of the same item, update
 one, remove one and reconnect to check persistence. Repeat with a full inventory.
 Walk between two points and restart the consuming resource and cBase separately.
 Check prompt visibility, callback count and cleanup on each restart.
+
+## Temporary work clothes
+
+Use direct client exports. WearWorkOutfit accepts male and female maps from MetaPed category names to shop item hashes or names. Use false to temporarily remove a category. Only list categories your job changes. Example for multiplayer characters
+
+```lua
+local ok, reason = exports.cBase:WearWorkOutfit({
+    male = { shirts_full = 'CLOTHING_ITEM_M_SHIRT_001_TINT_003' },
+    female = { shirts_full = 'CLOTHING_ITEM_F_SHIRT_001_TINT_003' },
+})
+if ok and exports.cBase:HasWorkOutfit() then
+    exports.cBase:RestoreWorkOutfit()
+end
+```
+
+One resource owns the overlay. Other callers receive false and busy. Restore before character switches or opening a wardrobe. The bridge stores original drawable, textures and tint in memory and restores changed slots on resource stop. A replaced ped discards its old snapshot. No wardrobe saves or provider events. Exports are cosmetic and never prove job eligibility.
+
+Native references from [VORP Character](https://github.com/VORPCORE/vorp_character) and catalog identifiers from [RSG Appearance](https://github.com/Rexshack-RedM/rsg-appearance). Stage male and female models, missing slots, tinted clothing, competing callers, resource shutdown and character switches before rollout.
