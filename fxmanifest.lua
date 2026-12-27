@@ -14,7 +14,8 @@ client_scripts {
     'config.lua',
     'client/main.lua',
     'client/functions.lua',
-    'client/interactions.lua'
+    'client/interactions.lua',
+    'client/clothing.lua'
 }
 
 server_scripts {
